@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank</title>
+    <link rel="stylesheet" href="bankready.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="logo.webp" alt="Bank Logo" />
+            <h1>BANK</h1>
+        </div>
+        <div class="button" id="login">LOGIN</div>
+        <div class="button" id="signup">SIGN UP</div>
+    </div>
+
+    <div class="sign_form" id="sign_form" style="display: none;">
+        <div class="logo">
+            <img src="logo.webp" alt="Bank Logo" />
+            <h1>SIGN UP</h1>
+        </div>
+        <div class="content">
+            <label for="first_name">First Name:</label>
+            <input class="field" type="text" placeholder="Dick" name="first_name" id="first_name"/>
+            
+            <label for="last_name">Last Name:</label>
+            <input class="field" type="text" placeholder="Douglas" name="last_name" id="last_name"/>
+            
+            <label for="phone_number">Phone Number:</label>
+            <input class="field" type="text" placeholder="+86 " name="phone_number" id="phone_number"/>
+            
+            <label for="passport_number">Passport Number:</label>
+            <input class="field" type="text" placeholder="PE101010" name="passport_number" id="passport_number"/>
+            
+            <label for="signup_password">Create password:</label>
+            <input class="field" type="password" name="signup_password" id="signup_password"/>
+            
+            <label for="signup_repass">Repeat password:</label>
+            <input class="field" type="password" name="signup_repass" id="signup_repass"/>
+
+            <button class="sign_button" id="sign_button">SIGN UP</button>
+        </div>
+    </div>
+
+    <div class="login_form" id="login_form" style="display: none;">
+        <div class="logo">
+            <img src="logo.webp" alt="Bank Logo" />
+            <h1>LOGIN</h1>
+        </div>
+        <div class="content1">
+            <label for="username">Username: <br/><small>(Passport Number)</small></label>
+            <input class="field" type="text" placeholder="user ID, ex: PE101010" maxlength="8" name="username" id="username"/>
+            
+            <label for="login_password">Password:</label>
+            <input class="field" type="password" placeholder="password" name="login_password" id="login_password"/>
+
+            <button class="log_button" id="log_button">LOGIN</button>
+        </div>
+    </div>
+
+    <div class="main" id="main">
+        <div class="main__container">
+            <div class="logo1">
+                <img src="logo.webp" alt="Bank Logo" />
+                <h2>Welcome, <span id="user-name"></span>!</h2>
+            </div>
+            <div class="balance__column">
+                <div class="card1">
+                    <div class="balance__card" id="balance-card">
+                        <h4 class="card__title card__title--black">Total Balance:</h4>
+                        <h6 class="card__subtitle__balance">
+                            $<span id="blnc-amount">0.00</span>
+                        </h6>
+                        <hr>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main__content">
+                <div class="left__cols">
+                    <div class="column">
+                        <div class="card card--red">
+                            <div class="card__body" id="deposit-card">
+                                <h5 class="card__title">Deposit</h5>
+                                <h6 class="card__subtitle">
+                                    $<span id="dep-amount">0.00</span>
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card card--red">
+                            <div class="card__body" id="withdraw-card">
+                                <h5 class="card__title">Withdraw</h5>
+                                <h6 class="card__subtitle">
+                                    $<span id="wth-amount">0.00</span>
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card card--red">
+                            <div class="card__body" id="transfer-card">
+                                <h5 class="card__title">Transfer</h5>
+                                <h6 class="card__subtitle">
+                                    $<span id="trf-amount">0.00</span>
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right__cols">
+                    <div class="column1">
+                        <div class="card card--pink">
+                            <div class="card__body">
+                                <h5 class="card__title card__title--black">Deposit Amount</h5>
+                                <input class="card__field" id="input-deposit" placeholder="0.00" type="number" step="0.01"/>
+                                <button class="card__btn" id="deposit-btn">Deposit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column1">
+                        <div class="card card--pink">
+                            <div class="card__body">
+                                <h5 class="card__title card__title--black">Withdraw Amount</h5>
+                                <input class="card__field" id="input-withdraw" placeholder="0.00" type="number" step="0.01"/>
+                                <button class="card__btn" id="withdraw-btn">Withdraw</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column1 transfer">
+                        <div class="card card--pink">
+                            <div class="card__body">
+                                <h5 class="card__title card__title--black">Transfer Amount</h5>
+                                <label for="recipient-passport" class="card__title card__title--account">
+                                    (Passport Number) <br>
+                                </label>
+                                <input class="card__field__account" type="text" id="recipient-passport" placeholder="Recipient Passport"/>
+                                <input class="card__field" id="input-transfer" placeholder="0.00" type="number" step="0.01"/>
+                                <button class="card__btn" id="transfer-btn">Transfer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+
+    <footer id="footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <p><strong>Contacts:</strong></p>
+                <p>Phone: +86 131 5555 5555</p>
+                <p>Email: support@bank.com</p>
+                <p>Working hours: Week days 9:00 - 17:00</p>
+            </div>
+        </div>
+    </footer>
+
+   <script src="bankready.js" defer></script>
+</body>
+</html>
